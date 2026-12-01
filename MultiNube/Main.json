@@ -1,0 +1,53 @@
+{
+    "variables": {
+        "gcp_project_id": "big-data-and-data-scinces",
+        "gcp_source_image": "ubuntu-2204-lts",
+        "gcp_zone": "us-central1-a",
+        "gcp_image_name": "webapp-gcp",
+        "gcp_machine_type": "e2-small",
+        "ssh_username": "packer"
+    },
+
+    "builders": [
+        {
+            "type": "googlecompute",
+            "name": "gcp",
+            "project_id": "{{user `gcp_project_id`}}",
+            "source_image_family": "{{user `gcp_source_image`}}",
+            "source_image_project_id": [
+                "ubuntu-os-cloud"
+            ],
+            "zone": "{{user `gcp_zone`}}",
+            "machine_type": "{{user `gcp_machine_type`}}",
+            "image_name": "{{user `gcp_image_name`}}-{{timestamp}}",
+            "ssh_username": "{{user `ssh_username`}}"
+        }
+    ],
+
+    "provisioners": [
+        {
+            "type": "shell",
+            "inline": [
+                "sudo cloud-init status --wait",
+                "sudo apt-get update -y",
+                "sudo apt-get install -y nginx curl"
+            ]
+        },
+        {
+            "type": "file",
+            "source": "file/index.html",
+            "destination": "/tmp/index.html"
+        },
+        {
+            "type": "shell",
+            "script": "step_up.sh"
+        }
+    ],
+
+    "post-processors": [
+        {
+            "type": "manifest",
+            "output": "manifest.json"
+        }
+    ]
+}

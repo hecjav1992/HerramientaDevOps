@@ -1,0 +1,14 @@
+{
+  "builds": [
+    {
+      "name": "gcp",
+      "builder_type": "googlecompute",
+      "build_time": 1796104429,
+      "files": null,
+      "artifact_id": "webapp-gcp-1796104202",
+      "packer_run_uuid": "d8b156f4-c6b9-aa37-9507-8007639f3e1c",
+      "custom_data": null
+    }
+  ],
+  "last_run_uuid": "d8b156f4-c6b9-aa37-9507-8007639f3e1c"
+}
